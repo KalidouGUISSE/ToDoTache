@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+// model User {
+//   id       Int    @id @default(autoincrement())
+//   name     String
+//   login    String @unique
+//   password String
+//   taches   Tache[]
+// }
+
+// enum Etat {
+//   Archiver
+//   EnCours
+// }
+
+// model Tache {
+//   id            Int         @id @default(autoincrement())
+//   etat          Etat        @default(EnCours)
+//   CreateDate    DateTime    @default(now())
+//   UpdateDate    DateTime    @updatedAt
+//   titre         String      @unique
+//   idAuteur      Int
+//   auteur        User        @relation(fields: [idAuteur], references: [id])
+// }
+
+
+model User {
+  id       Int     @id @default(autoincrement())
+  name     String
+  login    String  @unique
+  password String
+
+  taches        Tache[]
+  permissions   TachePermission[]
+}
+
+model Tache {
+  id         Int              @id @default(autoincrement())
+  etat       Etat             @default(EnCours)
+  CreateDate DateTime         @default(now())
+  UpdateDate DateTime         @updatedAt
+  titre      String           @unique
+  idAuteur   Int
+  auteur     User             @relation(fields: [idAuteur], references: [id])
+  permissions TachePermission[]
+}
+
+model TachePermission {
+  id        Int   @id @default(autoincrement())
+  userId    Int
+  tacheId   Int
+  canEdit   Boolean @default(false)
+  canDelete Boolean @default(false)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tache Tache @relation(fields: [tacheId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tacheId]) // un utilisateur a une permission unique par tâche
+}
+
+enum Etat {
+  Archiver
+  EnCours
+}

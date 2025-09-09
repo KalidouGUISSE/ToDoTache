@@ -1,0 +1,1 @@
+{"version":3,"file":"PermissionService.d.ts","sourceRoot":"","sources":["../../src/services/PermissionService.ts"],"names":[],"mappings":"AAIA,qBAAa,iBAAiB;IAC5B;;OAEG;WACU,cAAc,CACzB,OAAO,EAAE,MAAM,EACf,MAAM,EAAE,MAAM,EACd,OAAO,EAAE,OAAO,EAChB,SAAS,EAAE,OAAO;;;;;;;IASpB;;OAEG;WACU,gBAAgB,CAAC,OAAO,EAAE,MAAM,EAAE,MAAM,EAAE,MAAM;;;;;;;CAK9D"}
